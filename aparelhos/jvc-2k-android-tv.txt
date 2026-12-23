@@ -1,0 +1,38 @@
+# JVC 2K Android TV (Brasil), fabricada pela MTC: MTCMSD6683SA, placa sugamo, MediaTek m5621
+# Android TV 11, build RTO8.250919.001, 928 MB de RAM. Aplicado em 10/12/2026.
+# Memória disponível: 213 MB antes, 332 MB depois (com launcher leve, cPlayer removido e Globoplay bloqueado).
+# Base: cleanyourtv examples/jvc-lt55mb508, mtc-uk-2k-android-tv e dyon-2k-android-tv.
+#
+# Aplicar:  tools\disable.ps1 -TvHost <IP> <este arquivo>    Desfazer: tools\restore.ps1 -TvHost <IP> <este arquivo>
+# (scripts do cleanyourtv; em Linux/macOS: TV_HOST=<IP> tools/disable.sh <este arquivo>). Tudo é DESATIVADO, nada é apagado.
+#
+# JÁ VINHAM DESATIVADOS: Netflix, Prime Video, YouTube Music, Play Jogos, TalkBack, com.cltv.fast.
+# NÃO MEXER: fusion.android.tv.demo (botão Input e pareamento do controle, apesar do nome), com.airoha.btd (controle),
+#   com.google.android.leanbacklauncher.partnercustomizer, com.google.android.tv.remote.service, mediatek.factorymenu.ui,
+#   com.google.android.tungsten.setupwraith, com.mediatek.* (sintonizador, HDMI), Play Store, Google Play Services.
+# TAMBÉM FEITO: animações em 0,5x; Globoplay bloqueado em segundo plano (ele sobe sozinho com a TV).
+# ORDEM: lotes 1 a 3, launcher leve, protetor de tela, lote 4. O lote 5 é feito pelo instalador do launcher.
+
+# LOTE 1: rastreamento e telemetria
+tv.anoki.acr.controller                     # Anoki ACR: reconhece o que passa na tela, inicia no boot
+com.google.android.partnersetup             # sinais de rastreamento do Google para o fabricante
+com.google.android.feedback                 # envio de relatórios ao Google
+com.android.printspooler                    # impressão
+
+# LOTE 2: instalações automáticas e agenda
+android.autoinstalls.config.JVC             # empurra apps de parceiros pela Play Store
+com.google.android.syncadapters.calendar    # sincronização da agenda
+com.android.providers.calendar              # base da agenda (desativada na lista MTC UK, mesma família)
+com.mstar.android.tv.disclaimercustomization # avisos MStar (lista MTC UK)
+
+# LOTE 3: fileiras de recomendação (25 MB de RAM)
+com.google.android.tvrecommendations
+
+# LOTE 4: escolhas do dono (não espelha, não usa YouTube)
+com.google.android.youtube.tv               # YouTube
+com.google.android.apps.mediashell          # Chromecast integrado (27 MB de RAM)
+com.google.android.katniss                  # Assistente: o botão de microfone do controle para (25 MB)
+com.google.android.backdrop                 # protetor de tela Ambiente (53 MB): trocar o protetor antes
+
+# LOTE 5: o launcher original sai pelo launcher/build-and-install.ps1, só depois que o novo assumir o Home
+com.google.android.tvlauncher               # (85 MB de RAM)

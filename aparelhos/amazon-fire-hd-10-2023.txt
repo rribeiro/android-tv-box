@@ -1,0 +1,85 @@
+# Tablet Amazon Fire HD 10 13ª geração (2023): KFTUWI, Fire OS 8.3.3.8
+# Aplicado em 12/12/2026: 30 pacotes desativados. Memória disponível: 945 MB antes, 1.304 MB depois. Espaço livre: 2,2 GB antes, 11 GB depois.
+# Base: Fire-Tools (mrhaydendp), cruzado com os pacotes presentes no tablet.
+#
+# Aplicar:  tools\disable.ps1 -TvHost <IP> <este arquivo>    Desfazer: tools\restore.ps1 -TvHost <IP> <este arquivo>
+# (scripts do cleanyourtv; em Linux/macOS: TV_HOST=<IP> tools/disable.sh <este arquivo>). Tudo é DESATIVADO, nada é apagado.
+#
+# CONEXÃO: o Fire OS 8 do tablet só aceita "Depuração por conexão sem fio", com pareamento. Precisa do adb do Google:
+#   adb pair <IP>:<porta de pareamento> <código>     (a janela do código mostra essa porta)
+#   adb connect <IP>:<porta de conexão>              (é outra porta: a da tela principal, e muda a cada religada)
+#   Para usar os scripts do cleanyourtv: TV_ADB_BINARY=<caminho do adb> e TV_HOST=<IP>:<porta de conexão>.
+# TAMBÉM FEITO: animações em 0,5x; Facebook e Instagram bloqueados em segundo plano.
+# Depois de atualizar o Fire OS, os apps podem voltar: reaplique a lista.
+
+# Lote A: telemetria, anuncios e servicos de coleta
+# com.amazon.kindle.kso                        # Ofertas especiais: anuncios na tela de bloqueio (~120 MB de RAM)  [protegido pelo Fire OS]
+com.amazon.advertisingidsettings             # ID de anuncios
+com.amazon.hybridadidservice                 # ID de anuncios hibrido
+# com.amazon.client.metrics                    # metricas  [protegido pelo Fire OS]
+com.amazon.client.metrics.api                # metricas (API)
+# com.amazon.device.metrics                    # metricas do aparelho  [protegido pelo Fire OS]
+com.amazon.dp.logger                         # registro de uso
+# com.amazon.platform                          # servico de metricas da Amazon  [protegido pelo Fire OS]
+com.amazon.wirelessmetrics.service           # metricas de Wi-Fi (~76 MB de RAM)
+# com.fireos.arcus.proxy                       # configuracao remota (Arcus)  [protegido pelo Fire OS]
+# com.fireos.usagestats.proxy                  # estatisticas de uso  [protegido pelo Fire OS]
+# com.amazon.diode                             # Diode (~87 MB de RAM)  [protegido pelo Fire OS]
+com.amazon.firespotlight                     # destaques da Appstore
+com.amazon.wifilocker                        # envia as senhas de Wi-Fi para a Amazon (~85 MB de RAM)
+com.amazon.connectivitydiag                  # diagnostico de conexao
+com.amazon.shpm                              # modo de transporte (fabrica)
+
+# Lote B: apps e servicos da Amazon sem uso nos ultimos 4 meses
+com.amazon.mp3                               # Amazon Music (309 MB)
+com.audible.application.kindle               # Audible
+com.amazon.photos                            # Amazon Fotos (usa Google Fotos)
+# com.amazon.tahoe                             # Amazon Kids  [o disable.ps1 recusa: abre as Configurações]
+com.amazon.cloud9.kids                       # navegador infantil
+com.amazon.cloud9.contentservice             # servico de conteudo do Silk
+com.amazon.imdb.tv.mobile.app                # Freevee
+# com.amazon.tv.launcher                       # loja de video  [protegido pelo Fire OS]
+# com.amazon.csapp                             # Ajuda  [protegido pelo Fire OS]
+# com.amazon.legalsettings                     # avisos legais  [protegido pelo Fire OS]
+com.amazon.ods.kindleconnect                 # Mayday (suporte remoto da Amazon)
+com.amazon.logan                             # VoiceView (leitor de tela)
+com.amazon.speakscreen                       # ler selecao em voz alta
+# com.amazon.whisperlink.core.android          # Whisperplay (enviar para Fire TV)  [protegido pelo Fire OS]
+com.amazon.whisperplay.contracts             # Whisperlink SDK
+com.amazon.sharingservice.android.client.proxy # compartilhamento Amazon
+com.amazon.dp.contacts                       # sincronizacao de contatos da Amazon
+com.amazon.providers.contentsupport          # conteudo da tela inicial (conferir imagens depois)
+com.amazon.hedwig                            # canais
+com.android.dreams.basic                     # protetor de tela
+com.android.email                            # app de e-mail
+com.android.carrierconfig                    # configuracao de operadora (tablet so Wi-Fi)
+com.android.bookmarkprovider                 # favoritos
+# com.android.providers.partnerbookmarks       # favoritos de parceiros: o disable.ps1 recusa, pacote essencial do Android
+com.amazon.aca                               # ACA
+
+# Lote C: Alexa (so se ninguem usar; o app foi aberto em 06/12)
+# com.amazon.dee.app                         # Alexa
+# com.amazon.dee.alexaonandroidos            # Alexa no Android
+# com.amazon.afe.app                         # Tocar para falar com a Alexa
+# com.amazon.tablet.voiceassistant           # assistente de voz
+# com.amazon.comms.kids                      # chamadas da Alexa (infantil)
+# com.amazon.tcomm                           # comunicacao da Alexa
+# com.amazon.tcomm.client                    # comunicacao da Alexa (cliente)
+# com.amazon.tcomm.jackson                   # comunicacao da Alexa (Jackson)
+
+# Lote D: o dono decide (aqui ele tirou os dois)
+com.amazon.avod                            # Prime Video (nao aberto em 4 meses)
+com.amazon.kindle                          # Kindle (nao aberto em 4 meses, 290 MB)
+
+# Ficam ligados de proposito (estao na lista do Fire-Tools, mas tem risco aqui)
+# com.amazon.venezia                         # Appstore: Netflix, Spotify, Instagram e Adobe vieram dela e se atualizam por ela
+# com.amazon.device.messaging                # notificacoes dos apps da Appstore (Instagram, Netflix)
+# com.amazon.appverification                 # licenca dos apps da Appstore
+# com.amazon.imp / identity.auth / dcp       # login da conta Amazon
+# com.amazon.kindle.otter.oobe               # e por ele que se ajusta data e hora
+# com.amazon.parentalcontrols                # administrador do aparelho
+# com.amazon.kindle.rdmdeviceadmin           # localizar/bloquear o tablet perdido
+# com.here.odnp.service                      # localizacao por Wi-Fi
+# com.amazon.kindle.unifiedSearch            # busca da tela inicial (usada em 06/12)
+# com.amazon.sync.service / device.sync      # sincronizacao da conta
+# com.amazon.wallpaper / h2settingsfortablet # papel de parede e perfis da familia

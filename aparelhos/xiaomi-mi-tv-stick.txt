@@ -1,0 +1,77 @@
+# Xiaomi Mi TV Stick: MiTV-AESP0, codinome aquaman, Android TV 9, build PI.2055, 1 GB de RAM
+# Aplicado em 12/12/2026: 46 pacotes desativados.
+# Memória disponível: 193 MB antes, 308 MB depois (5 minutos após ligar). Swap livre: 285 MB antes, 463 MB depois.
+# Base: cleanyourtv examples/xiaomi-mitv-aesp0.
+#
+# Aplicar:  tools\disable.ps1 -TvHost <IP> <este arquivo>    Desfazer: tools\restore.ps1 -TvHost <IP> <este arquivo>
+# (scripts do cleanyourtv; em Linux/macOS: TV_HOST=<IP> tools/disable.sh <este arquivo>). Tudo é DESATIVADO, nada é apagado.
+#
+# MANTIDOS a pedido do dono: YouTube, YouTube Music, Netflix e Globoplay.
+# JÁ VINHAM DESATIVADOS: Prime Video, Play Jogos, Play Filmes, com.google.android.tv (e os três apps acima, que foram religados).
+# AUSENTES neste aparelho, mantidos na lista por serem comuns no modelo: com.dazn, com.nousguide.android.rbtv,
+#   com.google.android.apps.tachyon, com.tcl.browser, com.dsi.ant.service.socket, android.autoinstalls.config.xiaomi.mibox3.
+# NÃO MEXER: mitv.service, partnercustomizer (controle e botão Netflix), Play Store, Google Play Services.
+# LAUNCHER: instale com -HomeKeyService, senão o botão Início do controle não abre o launcher novo.
+# TAMBÉM FEITO: animações desligadas; Netflix e YouTube bloqueados em segundo plano (a Netflix ainda sobe, com menos da metade
+#   da memória: 175 para 84 MB).
+# FECHAR O ADB: neste modelo, desligue a chave geral das Opções do desenvolvedor e reinicie. Só a Depuração USB não basta.
+
+# LOTE 1: rastreamento, anúncios, PatchWall e pré-instalados
+com.miui.tv.analytics
+com.google.android.feedback
+com.google.android.tv.bugreportsender
+tv.alphonso.alphonso_eula
+com.mitv.tvhome.atv
+com.mitv.tvhome.michannel
+com.xm.webcontent
+com.google.android.tvrecommendations
+android.autoinstalls.config.xiaomi.mibox3
+android.autoinstalls.config.xioami.mibox3
+com.dazn
+com.nousguide.android.rbtv
+com.google.android.apps.tachyon
+com.google.android.play.games
+com.tcl.browser
+com.xiaomo.tv.milegal
+com.mitv.download.service
+com.mitv.videoplayer
+com.google.android.tv
+com.google.android.videos
+com.amazon.amazonvideo.livingroom
+# mitv.service fica LIGADO: num relato do cleanyourtv (#3085), com ele desligado o menu de imagem levou 30-40 s para abrir neste modelo
+
+# LOTE 2: serviços que ficam rodando e partes sem uso numa TV
+com.xiaomi.mitv.updateservice
+com.mitv.milinkservice
+com.google.android.apps.mediashell
+com.google.android.katniss
+com.google.android.speech.pumpkin
+com.google.android.tv.remote.service
+com.google.android.tts
+com.google.android.marvin.talkback
+com.google.android.partnersetup
+com.google.android.onetimeinitializer
+com.android.onetimeinitializer
+com.android.providers.contacts
+com.android.providers.calendar
+com.google.android.syncadapters.contacts
+com.google.android.syncadapters.calendar
+com.google.android.backuptransport
+com.android.backupconfirm
+com.android.sharedstoragebackup
+com.android.wallpaperbackup
+com.android.printspooler
+com.android.settings.intelligence
+com.android.se
+com.android.cts.ctsshim
+com.android.cts.priv.ctsshim
+com.android.htmlviewer
+com.dsi.ant.service.socket
+# partnercustomizer fica LIGADO: pareamento do controle e botões de atalho (Netflix)
+
+# LOTE 3: só depois que o launcher leve virar a tela inicial e o protetor de tela for o relógio dele
+com.google.android.tungsten.setupwraith
+com.google.android.backdrop
+com.android.dreams.basic
+com.mitv.dream
+com.google.android.tvlauncher               # tela inicial original: quem desativa é o instalador do launcher

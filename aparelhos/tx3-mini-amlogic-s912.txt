@@ -1,0 +1,37 @@
+# TV box vendida como "TX3 Mini", que na verdade é Amlogic S912 (gxm, 8 núcleos, placa q201, 2 GB de RAM, eMMC de 16 GB)
+# Diz ser Android 8.1.0 e é 7.1.2 (SDK 25), build q201-userdebug NHG47L de 2019. Aplicado em 11/12/2026.
+# Memória disponível: 763 MB antes (37 min ligada), 1.171 MB depois (5 min ligada). Espaço livre depois: 10 GB.
+# Lista própria: não havia uma pronta para este aparelho.
+#
+# Aplicar:  tools\disable.ps1 -TvHost <IP> <este arquivo>    Desfazer: tools\restore.ps1 -TvHost <IP> <este arquivo>
+# (scripts do cleanyourtv; em Linux/macOS: TV_HOST=<IP> tools/disable.sh <este arquivo>). Tudo é DESATIVADO, nada é apagado.
+#
+# SEGURANÇA: o ADB dela roda como root e não pede autorização. Desligue assim que terminar e confira a porta 5555.
+# O launcher leve NÃO instala aqui (exige Android 8): a tela inicial do fabricante fica.
+# NÃO MEXER: com.droidlogic, com.droidlogic.BluetoothRemote e com.droidlogic.inputmethod.remote (controle),
+#   com.droidlogic.SubTitleService, com.droidlogic.videoplayer, com.mbox.settings, com.oranth.tvlauncher (tela inicial),
+#   com.oranth.setmac (MAC fixo), com.oranth.ledstatus (visor), Play Store, Google Play Services.
+# Trocar o sistema por Android TV 9: avaliado e não feito, ver tx3-mini-rom.md.
+
+# LOTE 1: instaladores e serviços do fabricante (internet + início no boot + permissão de instalar apps)
+com.oranth.activate                      # "ativação": internet, boot, INSTALL_PACKAGES
+com.cskj.factorytest                     # teste de fábrica: internet, boot, INSTALL_PACKAGES
+com.oranth.deviceinfo                    # roda sempre: internet, boot, INSTALL_PACKAGES
+com.oranth.update                        # atualizador do fabricante (firmware de 2019)
+com.droidlogic.otaupgrade                # atualizador Amlogic (sem atualização para este firmware)
+com.droidlogic.appinstall                # instalador automático Amlogic
+
+# LOTE 2: telemetria e sobras
+com.google.android.feedback
+com.google.android.partnersetup
+com.google.android.syncadapters.calendar
+com.google.android.syncadapters.contacts
+com.google.android.backuptransport
+com.droidlogic.miracast                  # espelhamento
+com.droidlogic.PPPoE                     # discagem PPPoE (não usa)
+com.droidlogic.dig                       # TV digital (sem sintonizador)
+
+# LOTE 3: apps de sistema que pesam e não são usados
+com.android.chrome
+com.android.music
+com.google.android.tts

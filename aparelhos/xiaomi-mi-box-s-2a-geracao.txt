@@ -1,0 +1,61 @@
+# Xiaomi Mi Box S 2ª geração: MiTV-AFKR0, codinome jaws, Amlogic S905X4
+# Google TV / Android 11, build RTT0.211222.001.737, 2 GB de RAM. Aplicado em 10/12/2026.
+# Memória disponível: 649 MB antes, 1.026 MB depois. Espaço livre: 762 MB antes, 2,7 GB depois.
+# Base: cleanyourtv examples/xiaomi-mi-box-s-2nd-gen (mesmo build).
+#
+# Aplicar:  tools\disable.ps1 -TvHost <IP> <este arquivo>    Desfazer: tools\restore.ps1 -TvHost <IP> <este arquivo>
+# (scripts do cleanyourtv; em Linux/macOS: TV_HOST=<IP> tools/disable.sh <este arquivo>). Tudo é DESATIVADO, nada é apagado.
+# Para desfazer aqui, acrescente: -Stock com.google.android.apps.tv.launcherx
+#
+# JÁ VINHA DESATIVADO: YouTube Music.
+# NÃO MEXER: com.droidlogic* (sistema Amlogic: vídeo e HDMI), mitv.service, com.mi.bluetooth (controle),
+#   com.xiaomi.gtv.settings, com.google.android.tv.remote.service, com.xiaomi.tvqs.overseas, Play Store, Google Play Services.
+# ANTES DO LOTE 5: esqueça a rede Wi-Fi e entre de novo por Configurações. A rede salva na primeira configuração pertence ao
+#   setupwraith e some quando ele é desativado (confira: dumpsys wifi | grep -o 'cname=[^ ]*').
+# NETFLIX E PRIME VIDEO: o com.droidlogic religa os dois a cada boot. Só pararam removidos do usuário 0:
+#   pm uninstall --user 0 com.netflix.ninja            volta com: cmd package install-existing com.netflix.ninja
+#   pm uninstall --user 0 com.amazon.amazonvideo.livingroom   (o APK de fábrica continua no sistema)
+# TAMBÉM FEITO: animações desligadas; pm trim-caches 999G; pm clear nos apps desativados, para liberar espaço.
+
+# LOTE 1: telemetria
+com.miui.tv.analytics                     # análise de uso da Xiaomi
+com.xiaomi.statistic                      # envio de estatísticas da Xiaomi
+com.google.android.feedback
+com.google.android.partnersetup           # sinais de atribuição do Google
+com.android.printspooler
+
+# LOTE 2: anúncios, promoções e instalações automáticas
+com.mitv.tvhome.oemtab                    # fileira de anúncios da Xiaomi (133 MB de RAM)
+com.mitv.tvhome.michannel                 # fileiras de conteúdo Mi
+com.mitv.tvhome.mitvplus                  # Mi TV+ (canais com anúncios)
+com.mitv.tvhome.atv                       # PatchWall (111 MB de RAM)
+com.xm.webcontent                         # promoções web da Xiaomi
+android.autoinstalls.config.xioami.mibox3 # instalação automática de parceiros
+com.google.android.syncadapters.calendar  # agenda
+com.android.providers.calendar            # agenda
+
+# LOTE 3: pré-instalados que não usa (confirmar Netflix e Prime antes)
+com.google.android.videos                 # Google TV / Play Filmes
+com.google.android.play.games
+com.google.android.youtube.tv             # YouTube
+com.amazon.amazonvideo.livingroom         # Prime Video
+com.netflix.ninja                         # Netflix (roda escondido, 118 MB)
+
+# LOTE 3b: escolhas do dono (não espelha, não usa leitura em voz alta nem pendrive)
+com.google.android.tts                    # vozes do Google (leitura em voz alta, acessibilidade)
+com.xiaomi.mitv.smartshare                # espelhamento Miracast
+com.xiaomi.wfdsinkhelperservice           # espelhamento Miracast (serviço)
+com.mitv.gallery                          # galeria de fotos do pendrive
+com.xiaomi.mitv.mediaexplorer             # explorador de mídia do pendrive
+com.xiaomi.mimusic2                       # música do pendrive
+com.mitv.videoplayer                      # vídeo do pendrive
+
+# LOTE 4: como na TV (não espelha, não usa voz)
+com.google.android.apps.mediashell        # Chromecast
+com.google.android.katniss                # Assistente (136 + 115 MB)
+com.xiaomi.mitv.updateservice             # atualizador da Xiaomi (109 MB); religar para buscar firmware
+
+# LOTE 5: só DEPOIS do launcher novo instalado e do Wi-Fi refeito
+com.google.android.apps.tv.dreamx         # protetor Ambiente do Google TV (169 + 130 MB): trocar o protetor antes
+com.google.android.tungsten.setupwraith   # assistente de configuração (dono da Home de reserva e do Wi-Fi)
+com.google.android.apps.tv.launcherx      # tela inicial do Google TV (223 + 139 MB), sai pelo build-and-install
